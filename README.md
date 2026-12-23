@@ -2,6 +2,10 @@
 
 > 검진 기록부터 병원 찾기, 태몽까지 한곳에 모으고, **AI가 다음 검진 준비를 돕는** 웹 산모수첩
 
+### 👉 [앱 바로 열기: sanmo-note.vercel.app](https://sanmo-note.vercel.app)
+
+설치 없이 컴퓨터와 휴대폰에서 열 수 있습니다. 처음이라면 홈 맨 아래의 **예시 데이터로 둘러보기**를 눌러 보세요.
+
 ![산모수첩: 열 달의 기록을 한곳에. 컴퓨터와 휴대폰 화면](docs/banner.png)
 
 ## 1. 왜 만들었나요?
@@ -148,6 +152,8 @@ scripts/      병원 자료를 새로 만드는 도구
 ---
 
 ## 실행하기
+
+바로 써 보려면 https://sanmo-note.vercel.app 을 여세요. 내 컴퓨터에서 실행하는 방법은 다음과 같습니다.
 
 1. `npm install`
 2. `.env.example`을 `.env.local`로 복사하고 [Google AI Studio](https://aistudio.google.com/apikey)에서 발급한 Gemini API 키를 넣습니다. 키가 없어도 AI를 뺀 나머지 기능은 쓸 수 있습니다.
