@@ -30,7 +30,10 @@ export default function ProfilePage() {
           <label>태명 (선택)<input name="babyName" defaultValue={data.profile?.babyName} maxLength={30} /></label>
         </ActionForm>
       </section>
-      <p><Link href="/decorate" className="choice">수첩 꾸미기</Link></p>
+      <div className="choices">
+        <Link href="/decorate" className="choice">수첩 꾸미기</Link>
+        <Link href="/qr" className="choice">휴대폰으로 열기 (QR)</Link>
+      </div>
       <section className="card">
         <h2>저장 위치</h2>
         <p>

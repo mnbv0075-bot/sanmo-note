@@ -126,6 +126,7 @@ export default function HomePage() {
           {isEmpty && <button type="button" className="text" onClick={fillDemo}>예시 데이터로 둘러보기</button>}
         </section>
       )}
+      <p className="open-phone"><Link href="/qr" className="choice">휴대폰으로 열기 (QR)</Link></p>
     </div>
   );
 }

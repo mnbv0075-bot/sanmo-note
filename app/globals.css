@@ -179,3 +179,12 @@ html:has(.root[data-size="large"]) { font-size: 118%; }
 .list .week-hours li { display: flex; justify-content: flex-start; gap: .75rem; padding: .1rem 0; border: 0; }
 .week-hours .today { font-weight: 700; color: var(--main); }
 .more { width: 100%; margin-bottom: 1rem; }
+
+/* QR 과 휴대폰 */
+.qr-card { text-align: center; }
+.qr { display: block; width: min(100%, 340px); height: auto; margin: 0 auto 1rem; }
+@media (max-width: 760px) {
+  .open-phone { display: none; }
+  /* 16px 보다 작으면 아이폰이 입력할 때 화면을 확대한다 */
+  input, select, textarea { font-size: max(16px, 1em); }
+}
