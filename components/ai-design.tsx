@@ -5,6 +5,7 @@ import { Cover, Stickers } from "./cover";
 import { themeProps } from "./theme";
 import type { Decor } from "@/lib/decor";
 import { applyDesign, hasChange, type Design } from "@/lib/design";
+import { API_ORIGIN } from "@/lib/site";
 import type { Data } from "@/lib/store";
 
 const EXAMPLES = ["벚꽃 느낌으로 꾸며줘", "밤하늘처럼 바꿔줘", "글씨를 크게 해줘"];
@@ -35,7 +36,7 @@ export function AiDesign({ data, photoUrl, onApply }: {
     startTransition(async () => {
       clear();
       try {
-        const response = await fetch("/api/design", {
+        const response = await fetch(`${API_ORIGIN}/api/design`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           // 수첩 이름, 한마디, 태명, 기록, 사진은 보내지 않는다

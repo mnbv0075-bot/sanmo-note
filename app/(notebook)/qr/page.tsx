@@ -2,15 +2,16 @@
 
 import { Loading } from "@/components/loading";
 import { QrCode } from "@/components/qr-code";
-import { publicUrl } from "@/lib/site";
+import { BASE_PATH, publicUrl } from "@/lib/site";
 import { useData } from "@/lib/store";
 
 export default function QrPage() {
   const data = useData();
   if (!data) return <Loading />;
-  const url = publicUrl(
+  const site = publicUrl(
     location.origin, process.env.NEXT_PUBLIC_SITE_URL, process.env.NEXT_PUBLIC_VERCEL_PROJECT_PRODUCTION_URL,
   );
+  const url = site && site + BASE_PATH;
 
   return (
     <>

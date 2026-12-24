@@ -3,6 +3,7 @@
 import { useState, useTransition } from "react";
 import { ActionForm } from "./action-form";
 import { nowInKorea } from "@/lib/pregnancy";
+import { API_ORIGIN } from "@/lib/site";
 import { addAppointment, type Data } from "@/lib/store";
 
 // 태명, 병원, 일정 이름, 메모, 사진은 보내지 않는다
@@ -44,7 +45,7 @@ export function AgentPanel({ data: notebook }: { data: Data }) {
       setError("");
       setReply(null);
       try {
-        const response = await fetch("/api/agent", {
+        const response = await fetch(`${API_ORIGIN}/api/agent`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({

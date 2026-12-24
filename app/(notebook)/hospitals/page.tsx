@@ -9,6 +9,7 @@ import {
   type Found, type Hospital, type Position,
 } from "@/lib/hospitals";
 import { formatDate, nowInKorea, todayInKorea } from "@/lib/pregnancy";
+import { BASE_PATH } from "@/lib/site";
 import { addAppointment, useData } from "@/lib/store";
 
 const PAGE = 10;
@@ -71,7 +72,7 @@ export default function HospitalsPage() {
   const booking = useRef<HTMLElement>(null);
 
   useEffect(() => {
-    fetch("/hospitals.json")
+    fetch(`${BASE_PATH}/hospitals.json`)
       .then((response) => (response.ok ? response.json() : Promise.reject()))
       .then(setSource, () => setFailed(true));
   }, []);

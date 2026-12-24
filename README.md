@@ -4,6 +4,8 @@
 
 ### 👉 [앱 바로 열기: sanmo-note.vercel.app](https://sanmo-note.vercel.app)
 
+GitHub에서 실행: [mnbv0075-bot.github.io/sanmo-note](https://mnbv0075-bot.github.io/sanmo-note/)
+
 설치 없이 컴퓨터와 휴대폰에서 열 수 있습니다. 처음이라면 홈 맨 아래의 **예시 데이터로 둘러보기**를 눌러 보세요.
 
 📊 [발표 자료(PPT) 보기](%EC%82%B0%EB%AA%A8%EC%88%98%EC%B2%A9_%EB%B0%9C%ED%91%9C_%EC%95%B1QR.pptx)
@@ -176,6 +178,10 @@ scripts/      병원 자료를 새로 만드는 도구
 2. **Settings > Environment Variables**에 `GEMINI_API_KEY`를 등록합니다.
 
 로그인이 없어 주소를 아는 사람은 누구나 AI 기능을 쓸 수 있습니다. 앱의 호출 제한은 간단한 방식이라 완전하지 않으니, **결제를 연결하지 않은 키를 쓰고** 발표가 끝나면 키를 폐기하세요.
+
+### GitHub Pages에 배포하기
+
+`main`에 올리면 `.github/workflows/pages.yml`이 자동으로 https://mnbv0075-bot.github.io/sanmo-note/ 를 새로 만듭니다. GitHub Pages에는 서버가 없어 AI 요청만 Vercel 서버로 보냅니다. 그래서 Vercel 배포를 지우면 AI 기능은 멈추고 나머지는 그대로 됩니다. 기록은 주소마다 따로 저장되어 Vercel 주소에서 쓰던 수첩은 보이지 않습니다.
 
 ### 휴대폰에서 QR로 열기
 
