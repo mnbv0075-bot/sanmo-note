@@ -21,4 +21,10 @@ function run<T>(mode: IDBTransactionMode, action: (store: IDBObjectStore) => IDB
 export const listPhotos = () => run<Photo[]>("readonly", (store) => store.getAll());
 export const addPhoto = (photo: Photo) => run("readwrite", (store) => store.add(photo));
 export const deletePhoto = (id: string) => run("readwrite", (store) => store.delete(id));
+// 한 번에 처리하므로 중간에 실패하면 원래 사진이 그대로 남는다
+export const replacePhotos = (photos: Photo[]) => run("readwrite", (store) => {
+  const cleared = store.clear();
+  photos.forEach((photo) => store.add(photo));
+  return cleared;
+});
 export const clearPhotos = () => run("readwrite", (store) => store.clear());

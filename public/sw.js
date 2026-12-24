@@ -1,8 +1,8 @@
 // 인터넷이 끊겨도 앱이 열리도록 화면 파일을 기기에 담아 둔다. 수첩 기록과 AI 요청은 다루지 않는다.
 const SCOPE = self.registration.scope; // Vercel은 "/", GitHub Pages는 "/sanmo-note/"
 const PREFIX = `sanmo-note ${SCOPE} `;
-const CACHE = `${PREFIX}v1`;
-const PAGES = ["", "agent", "appointments", "checkups", "decorate", "dreams", "hospitals", "photos", "profile", "qr"];
+const CACHE = `${PREFIX}v2`;
+const PAGES = ["", "agent", "appointments", "checkups", "decorate", "dreams", "hospitals", "photos", "premium", "privacy", "profile", "qr", "report"];
 const FILES = ["hospitals.json", "manifest.webmanifest", "icon-192.png", "icon-512.png"];
 
 // "/agent"와 "/agent/"를 같은 화면으로 본다

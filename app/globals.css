@@ -188,3 +188,21 @@ html:has(.root[data-size="large"]) { font-size: 118%; }
   /* 16px 보다 작으면 아이폰이 입력할 때 화면을 확대한다 */
   input, select, textarea { font-size: max(16px, 1em); }
 }
+
+/* 프리미엄과 기록 PDF */
+.price { font-size: 1.5rem; font-weight: 800; }
+.price .muted { font-weight: 400; }
+.pay { width: min(92vw, 420px); margin: auto; padding: 1.3rem; border: 0; border-radius: 12px; color: var(--text); background: var(--card); }
+.pay::backdrop { background: rgb(40 30 45 / .5); }
+.pay-demo { margin: 0 0 1rem; padding: .5rem .75rem; border-radius: 8px; font-weight: 700; text-align: center; color: var(--danger); background: var(--danger-soft); }
+.pay dl div { display: flex; justify-content: space-between; gap: 1rem; padding: .5rem 0; border-bottom: 1px solid var(--line); }
+.pay dd { margin: 0; text-align: right; }
+.report table { width: 100%; border-collapse: collapse; }
+.report th, .report td { padding: .4rem; border: 1px solid var(--line); text-align: left; vertical-align: top; overflow-wrap: anywhere; }
+@media print {
+  .top, .no-print, .shell::before, .shell::after { display: none; }
+  .root, .page { padding: 0; }
+  .root.root { background: none; }
+  .shell, .report { border: 0; box-shadow: none; overflow: visible; }
+  .report tr, .report li { break-inside: avoid; }
+}

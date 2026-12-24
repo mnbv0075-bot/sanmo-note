@@ -6,13 +6,16 @@ import { ActionForm } from "@/components/action-form";
 import { AiDesign } from "@/components/ai-design";
 import { Cover, stickerStyle } from "@/components/cover";
 import { Loading } from "@/components/loading";
-import { addSticker, COLORS, EMOJIS, isHex, MAX_STICKERS, PATTERNS, placeSticker, type Decor, type Sticker } from "@/lib/decor";
+import {
+  addSticker, COLORS, EMOJIS, isHex, MAX_STICKERS, PATTERNS, placeSticker, PREMIUM_COLORS, PREMIUM_EMOJIS, type Decor, type Sticker,
+} from "@/lib/decor";
 import { text } from "@/lib/form";
 import { formatDate } from "@/lib/pregnancy";
+import { usePremium } from "@/lib/premium";
 import { update, useData } from "@/lib/store";
 import { usePhotos } from "@/lib/use-photos";
 
-const NAMES = new Map<string, string>(EMOJIS);
+const NAMES = new Map<string, string>([...EMOJIS, ...PREMIUM_EMOJIS]);
 const ARROWS: Record<string, [number, number]> = {
   ArrowLeft: [-2, 0], ArrowRight: [2, 0], ArrowUp: [0, -4], ArrowDown: [0, 4],
 };
@@ -26,6 +29,7 @@ const saveText = (formData: FormData) =>
 export default function DecoratePage() {
   const data = useData();
   const { photos, failed } = usePhotos();
+  const premium = usePremium();
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [drag, setDrag] = useState<{ sticker: Sticker; startX: number; startY: number; now: Sticker } | null>(null);
   const [error, setError] = useState("");
@@ -116,7 +120,7 @@ export default function DecoratePage() {
         <h2>스티커 <span className="muted">{decor.stickers.length}/{MAX_STICKERS}</span></h2>
         <p className="muted">스티커를 누르면 표지에 붙습니다. 표지에서 끌거나 화살표 키로 옮기세요.</p>
         <div className="choices">
-          {EMOJIS.map(([emoji, name]) => (
+          {(premium ? [...EMOJIS, ...PREMIUM_EMOJIS] : EMOJIS).map(([emoji, name]) => (
             <button
               key={emoji}
               type="button"
@@ -148,12 +152,19 @@ export default function DecoratePage() {
               <span className="swatch" style={{ background: hex }} />{label}
             </button>
           ))}
-          {isHex(decor.color) && (
+          {premium && PREMIUM_COLORS.map(({ label, hex }) => (
+            <button key={hex} type="button" className="choice" aria-pressed={decor.color === hex}
+              onClick={() => change((d) => ({ ...d, color: hex }))}>
+              <span className="swatch" style={{ background: hex }} />{label}
+            </button>
+          ))}
+          {isHex(decor.color) && !(premium && PREMIUM_COLORS.some((c) => c.hex === decor.color)) && (
             <button type="button" className="choice" aria-pressed="true">
               <span className="swatch" style={{ background: decor.color }} />AI가 고른 색
             </button>
           )}
         </div>
+        {!premium && <p><Link href="/premium">프리미엄 색과 스티커 보기</Link></p>}
         <h2>배경 무늬</h2>
         <div className="choices">
           {PATTERNS.map(({ id, label }) => (

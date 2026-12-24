@@ -34,6 +34,7 @@ jobs:
         env:
           NEXT_PUBLIC_BASE_PATH: /sanmo-note
           NEXT_PUBLIC_API_ORIGIN: https://sanmo-note.vercel.app
+          NEXT_PUBLIC_DEMO_PAY: 1 # 발표용 체험 결제창. 실제 결제는 안드로이드 앱에서만 한다
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:

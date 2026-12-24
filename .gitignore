@@ -23,6 +23,10 @@
 # misc
 .DS_Store
 *.pem
+*.keystore
+*.jks
+*.apk
+*.aab
 
 # debug
 npm-debug.log*

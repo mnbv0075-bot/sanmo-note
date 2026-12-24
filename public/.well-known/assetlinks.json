@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "io.github.mnbv0075_bot.sanmonote",
+      "sha256_cert_fingerprints": [
+        "5D:99:6D:F8:15:D9:41:A8:9B:EF:38:D0:BD:50:FE:10:0D:A1:93:97:71:C2:E9:56:39:2B:89:71:EF:F8:A0:A6"
+      ]
+    }
+  }
+]
