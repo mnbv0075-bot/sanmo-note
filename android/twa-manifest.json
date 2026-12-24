@@ -11,7 +11,7 @@
   "navigationDividerColor": "#ebdfe5",
   "navigationDividerColorDark": "#ebdfe5",
   "backgroundColor": "#fbeef0",
-  "enableNotifications": false,
+  "enableNotifications": true,
   "startUrl": "/",
   "iconUrl": "https://sanmo-note.vercel.app/icon-512.png",
   "maskableIconUrl": "https://sanmo-note.vercel.app/icon-512.png",
