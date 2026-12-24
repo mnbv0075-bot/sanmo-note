@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { Cover, Stickers } from "@/components/cover";
+import { InstallApp } from "@/components/install-app";
 import { Shortcuts } from "@/components/shortcuts";
 import { Loading } from "@/components/loading";
 import { dreamEmoji, latestDreams } from "@/lib/dreams";
@@ -126,6 +127,7 @@ export default function HomePage() {
           {isEmpty && <button type="button" className="text" onClick={fillDemo}>예시 데이터로 둘러보기</button>}
         </section>
       )}
+      <InstallApp />
       <p className="open-phone"><Link href="/qr" className="choice">휴대폰으로 열기 (QR)</Link></p>
     </div>
   );

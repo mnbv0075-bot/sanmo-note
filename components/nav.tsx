@@ -14,7 +14,7 @@ const LINKS = [
 ];
 
 export function Nav() {
-  const pathname = usePathname();
+  const pathname = usePathname().replace(/(.)\/$/, "$1"); // GitHub Pages에서는 주소 끝에 /가 붙는다
   return (
     <nav className="nav" aria-label="주요 메뉴">
       {LINKS.map(({ href, label }) => (

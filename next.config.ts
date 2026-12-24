@@ -8,7 +8,7 @@ const nextConfig: NextConfig = {
   cacheComponents: !basePath,
   partialPrefetching: !basePath,
   ...(basePath
-    ? { output: "export", basePath }
+    ? { output: "export", basePath, trailingSlash: true }
     : {
         // GitHub Pages에서 연 화면도 AI 서버를 부를 수 있게 허용한다
         headers: async () => [{
